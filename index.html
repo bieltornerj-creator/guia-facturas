@@ -41,7 +41,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .meter{margin-top:36px;padding:20px 22px;border:1px solid var(--line);border-radius:var(--r);display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center}
 .meter-count{font-size:15px;color:var(--ink-3);white-space:nowrap}
 .meter-count strong{display:block;font-size:26px;line-height:1.1;color:var(--ink);font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.segs{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+.segs{display:grid;grid-template-columns:repeat(14,1fr);gap:6px}
 .seg{height:30px;border-radius:7px;background:color-mix(in srgb,var(--c) 14%,#fff);position:relative;overflow:hidden;transition:transform .16s var(--ease-out)}
 .seg::after{content:"";position:absolute;inset:0;background:var(--c);transform:scaleY(0);transform-origin:bottom;transition:transform .45s var(--ease-out)}
 .seg.done::after{transform:scaleY(1)}
@@ -260,7 +260,7 @@ pre{padding:12px 14px;font-size:13.5px;line-height:1.6;white-space:pre-wrap;word
 /* Final */
 .finish{margin:28px 0 0;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
 .finish[hidden]{display:none}
-.finish .rainbow{display:grid;grid-template-columns:repeat(10,1fr);height:14px}
+.finish .rainbow{display:grid;grid-template-columns:repeat(14,1fr);height:14px}
 .finish div.txt{padding:28px}
 .finish h2{font-size:30px;letter-spacing:-.03em;line-height:1.15}
 .finish p{color:var(--ink-2);margin-top:6px}
@@ -354,9 +354,9 @@ footer button:hover{color:var(--ink)}
 
   <section class="hero">
     <h1>Tus facturas, tickets y albaranes, apuntados solos</h1>
-    <p>Haces una foto o te llega por correo, y en menos de 5 minutos está en una hoja de cálculo con la fecha, el proveedor, el IVA y el total. De ahí, a Excel o a tu programa contable. Sin saber programar, en 10 fases. Pulsa una tarjeta y sigue los pasos en orden.</p>
+    <p>Haces una foto o te llega por correo, y en menos de 5 minutos está en una hoja de cálculo con la fecha, el proveedor, el IVA y el total. De ahí, a Excel o a tu programa contable. Sin saber programar y todo desde Claude Desktop: primero lo configuras como un profesional, luego eliges entre una hoja de Google, un panel gratis en Cloudflare o un panel con Supabase. Pulsa una tarjeta y sigue los pasos en orden.</p>
     <div class="meter">
-      <div class="meter-count" aria-live="polite"><strong id="count">0 de 10</strong><span id="meter-msg">fases hechas</span></div>
+      <div class="meter-count" aria-live="polite"><strong id="count">0 de 14</strong><span id="meter-msg">fases hechas</span></div>
       <div class="segs" id="segs"></div>
       <button class="go" id="start" type="button">Empezar por la fase 1</button>
     </div>
@@ -1026,6 +1026,31 @@ excel: win("left:50%;top:14%;width:66%;transform:translateX(-50%)","Facturas 202
   <span>09/12</span><span>Ferretería Sol</span><span>B12345678</span><span>45,00</span><span>54,45</span>
   <span>15/12</span><span>Recambios Marín</span><span>B87654321</span><span>310,00</span><span>375,10</span></div>`) +
   `<div class="bubble" style="left:50%;bottom:10%;transform:translateX(-50%)">Listo para importar</div>`,
+config: win("left:8%;top:13%;width:60%","CLAUDE.md",`<div style="padding:10px 12px;display:grid;gap:6px;font-size:10.5px;color:#3a414b">
+  <div>Háblame en español, sin tecnicismos</div><div>Planea antes de tocar</div><div>Claves solo en .env</div><div>Solo planes gratis</div><div>Copia con Git tras cada cambio</div></div>`) +
+  `<div class="tile" style="right:11%;top:16%;transform:rotate(6deg)">${ico("git")}</div>
+   <div class="bubble" style="right:6%;bottom:12%;border-radius:12px 12px 4px 12px">Modo Plan activado</div>`,
+camino: `<div class="bubble" style="left:8%;top:14%;transform:rotate(-3deg)">1. Hoja de Google</div>
+  <div class="bubble" style="left:30%;top:40%;transform:rotate(2deg)">2. Panel en Cloudflare</div>
+  <div class="bubble" style="left:14%;top:66%;transform:rotate(-2deg)">3. Panel con Supabase</div>
+  <div class="tile" style="right:12%;top:18%;transform:rotate(6deg)">${ico("google")}</div>
+  <div class="tile" style="right:20%;top:52%;transform:rotate(-5deg)">${ico("cloudflare")}</div>`,
+panel: win("left:50%;top:12%;width:74%;transform:translateX(-50%)","Facturas",`
+  <div class="mini">
+  <span class="h">Fecha</span><span class="h">Proveedor</span><span class="h">Doc.</span><span class="h">Total</span><span class="h">Estado</span>
+  <span>14/12</span><span>Bar La Plaça</span><span>Ticket</span><span>45,00</span><span class="ok">OK</span>
+  <span>11/12</span><span>Ferretería Ferré</span><span>Factura</span><span>68,24</span><span class="ok">OK</span>
+  <span>09/12</span><span>Eléctrica del Vallès</span><span>Factura</span><span>196,93</span><span class="ok">OK</span>
+  <span>08/12</span><span>Foto movida</span><span>Ticket</span><span></span><span class="rv">Revisar</span></div>`) +
+  `<div class="tile" style="right:8%;bottom:10%;transform:rotate(6deg)">${ico("cloudflare")}</div>
+   <div class="bubble" style="left:8%;bottom:12%">PIN 5 cifras. Gratis.</div>`,
+supabase: win("left:8%;top:13%;width:62%","supabase.com",`<div style="padding:10px 12px;display:grid;gap:7px">
+  <b style="font-size:13px">documentos</b>
+  <div class="row"><span>RLS</span><span style="color:var(--c);font-weight:600">Activado</span></div>
+  <div class="row"><span>Storage facturas</span><span>Privado</span></div>
+  <div class="row"><span>Usuarios</span><span>3</span></div></div>`) +
+  `<div class="bubble" style="right:7%;top:20%">Cada uno ve lo suyo</div>
+   <div class="bubble" style="right:9%;bottom:14%;border-radius:12px 12px 4px 12px">Invitar usuario</div>`,
 ajustar: `<div class="tile" style="left:12%;top:18%;transform:rotate(-6deg)">${ico("claude")}</div>
   <div class="bubble" style="left:28%;top:16%">Añade una columna Obra</div>
   <div class="bubble" style="right:9%;top:42%;border-radius:12px 12px 4px 12px">Hecho. Aquí tienes el código entero.</div>
@@ -1056,6 +1081,46 @@ y dime el resultado en una frase.`)),
     fig(app({body: ask("Claude quiere ejecutar: winget install Git.Git")}), "1. Allow, para que Claude instale Git."),
     note("<b>¿Tienes Mac?</b> Es igual: descarga la versión de Mac y arrástrala a Aplicaciones. Git ya viene con el Mac; en el mensaje cambia <b>winget</b> por <b>Homebrew</b>."),
   ]},
+{ id:"config", c:"#0F766E", title:"Configurar Claude", sub:"Tus normas, el modo plan, copias de seguridad y documentación al día.", time:"15 min",
+  lead:"Cinco ajustes que hacen que Claude trabaje como un programador con años de oficio: conoce tus normas, planea antes de tocar, no deja claves a la vista y guarda copia de todo. Se hace una vez y vale para todo lo que montes.",
+  items:[
+    group("Tu carpeta de trabajo"),
+    S("Crea la carpeta del proyecto", "Todo lo de las facturas vive en una carpeta. Así Claude no toca nada más de tu ordenador.", prompt(`Crea aquí dentro una carpeta llamada facturas, con una subcarpeta
+llamada pruebas. No crees nada más.`)),
+    how(["En la pestaña Code, pulsa <b>Open folder...</b> y elige <b>Documentos</b>.","Pega el prompt de arriba y pulsa Intro.","Cuando acabe, pulsa otra vez <b>Open folder...</b> y elige la carpeta <b>facturas</b>. A partir de ahora trabajas siempre ahí."]),
+    group("Tus normas"),
+    S("Escribe tus normas una sola vez", "Claude lee un archivo llamado CLAUDE.md al empezar cada conversación. Con este prompt crea el tuyo y ya no tienes que repetirle cómo quieres que trabaje.", prompt(`Crea mi archivo de instrucciones global de Claude Code (el CLAUDE.md de la
+carpeta .claude de mi usuario) con estas normas. Si ya existe, añádelas al final:
+
+- Háblame siempre en español y sin palabras técnicas. Si usas una, explícala en una frase.
+- No sé programar: antes de un cambio grande, dime en 3 líneas qué vas a hacer y espera mi sí.
+- Cambia lo justo. No rehagas lo que ya funciona.
+- Antes de decir que algo está hecho, pruébalo de verdad y enséñame la prueba.
+- Claves, contraseñas y tokens van siempre en un archivo .env que no se sube a
+  ningún sitio. Nunca en el código ni en el chat.
+- Usa siempre los planes gratis de cada servicio. Si algo va a costar dinero, para y avísame.
+- Antes de borrar archivos o datos, pregúntame.
+- Después de cada cambio que funcione, guarda una copia con Git con un mensaje en
+  español que diga qué ha cambiado.
+- Lo que vea un cliente (pantallas y textos) va en español de España, claro y corto.`)),
+    S("Las normas del proyecto", "Cuando ya haya código en la carpeta, escribe esto y Claude se apunta cómo está hecho tu proyecto, para no tener que explicárselo otra vez.", code("/init","Dentro de Claude")),
+    group("Cómo trabaja"),
+    S("Elige el modelo más listo", "Debajo del cuadro de texto está el nombre del modelo. Para programar, elige el más potente (<b>Opus</b>). Para preguntas rápidas vale cualquiera."),
+    S("Usa el modo plan para lo grande", "Al lado de Local está el botón del modo. Elige <b>Plan</b>: Claude investiga y te enseña un plan sin tocar nada. Si te convence, le dices <b>adelante</b>. Para cambios pequeños, déjalo en el modo normal y pulsa <b>Allow</b> (permitir) cuando pida permiso."),
+    fig(app({mode:1, modeTxt:"Plan"}), "1. El modo. En Plan, Claude te enseña lo que va a hacer antes de tocar nada."),
+    S("Una conversación por tarea", "Cuando acabes algo, abre una sesión nueva con <b>New session</b>. Las conversaciones muy largas hacen que Claude se líe y gastan antes tu límite del plan."),
+    group("Extras de profesional"),
+    S("Copia de seguridad con Git", "Git guarda cada versión de tu código. Si algo se rompe, Claude vuelve a la última que funcionaba.", prompt(`Inicia Git en esta carpeta. Crea un .gitignore que deje fuera .env,
+.dev.vars, node_modules y .wrangler, y guarda la primera copia.
+Explícame en 2 líneas cómo te pido volver a una versión anterior.`)),
+    S("Documentación al día", "Con Context7, Claude consulta la documentación actual de cada herramienta en vez de tirar de memoria. Así no te escribe código viejo que ya no funciona.", prompt(`Instala Context7 para Claude Code siguiendo las instrucciones de su
+repositorio oficial, github.com/upstash/context7. Si tengo que entrar con
+una cuenta o aceptar algo, avísame y espera. Al acabar, dime que cierre y
+abra Claude para que lo cargue.`)),
+    S("Conecta tu Gmail y tu Drive", "Así Claude puede buscar una factura en tu correo o dejarte un Excel en Drive cuando se lo pidas."),
+    how(["Pulsa tu nombre, abajo a la izquierda, y luego <b>Settings</b> (configuración).","Entra en <b>Connectors</b> (conectores).","Conecta <b>Gmail</b> y <b>Google Drive</b> con tu cuenta de Google."]),
+    note("Esto no se repite. Desde ahora, todo lo que montes con Claude sigue estas normas."),
+  ]},
 { id:"skills", c:"#5B3FD6", title:"Skills", sub:"Los manuales de experto para diseñar y programar como un profesional.", time:"20 min",
   lead:"Una skill es un manual que Claude lee para hacer algo como un experto. Se instalan una vez y sirven para todo lo que montes: esta automatización, una web o tu propia herramienta.",
   items:[
@@ -1072,7 +1137,9 @@ npx skills add jakubkrehel/skills
 npx skills add nextlevelbuilder/ui-ux-pro-max-skill
 npx skills add emilkowalski/skills
 npx skills add vercel-labs/agent-skills
-npx skills add vercel-labs/skills`)),
+npx skills add vercel-labs/skills
+npx skills add supabase/agent-skills
+npx skills add https://github.com/cloudflare/skills`)),
     note("Cuando acabe, cierra Claude del todo y vuelve a abrirlo para que cargue las skills nuevas."),
     group("Programar como un profesional"),
     S("Superpowers", "El método de trabajo de un programador senior: primero plantea, luego hace un plan, busca la causa real de cada fallo y comprueba que funciona antes de decir que ha terminado.", code("npx skills add obra/superpowers -g")),
@@ -1087,6 +1154,9 @@ npx skills add vercel-labs/skills`)),
     group("Revisión"),
     S("Web Design Guidelines", "Revisa que lo que haces lo pueda usar cualquiera.", code("npx skills add vercel-labs/agent-skills -g")),
     S("Find Skills", "Para que Claude busque una skill nueva cuando la necesites.", code("npx skills add vercel-labs/skills -g")),
+    group("Para los paneles (caminos 2 y 3)"),
+    S("Skills de Cloudflare", "Las oficiales de Cloudflare: cómo montar webs, bases de datos y la IA gratis en su plataforma. Mejor como plugin, que además conecta Claude con tu cuenta. Escribe las dos líneas en el cuadro de Claude, una cada vez. Si no las reconoce, ya las tienes por el prompt de arriba.", code("/plugin marketplace add cloudflare/skills\n/plugin install cloudflare@cloudflare","Dentro de Claude")),
+    S("Skills de Supabase", "Las oficiales de Supabase: tablas bien hechas y seguridad para que cada usuario solo vea lo suyo.", code("npx skills add supabase/agent-skills -g")),
     group("Plugin y ojos para Claude"),
     S("Frontend Design", "Es un plugin oficial: un paquete de extras de diseño. Escríbelo en el cuadro de Claude y pulsa Intro. Si no lo reconoce, pulsa el <b>+</b> junto al cuadro, luego <b>Add plugins</b>, busca <b>frontend-design</b> e instálalo.", code("/plugin install frontend-design@claude-plugins-official","Dentro de Claude")),
     S("Darle ojos a Claude", "Con esto Claude puede abrir un navegador y mirar lo que monta, como lo ves tú.", prompt(`Añade el servidor MCP de Playwright (npx @playwright/mcp@latest) a mi
@@ -1094,21 +1164,32 @@ configuración de usuario de Claude Code, para tenerlo en todos los proyectos.
 Luego dime que cierre y abra Claude para que lo cargue.`)),
     note("Una vez al mes, pídele a Claude: <b>actualiza todas mis skills</b>. Claude Desktop se actualiza solo."),
   ]},
-{ id:"clave", c:"#1E56D9", title:"La clave de la IA", sub:"Gemini, la IA de Google que lee las facturas. Plan gratis.", time:"5 min",
+{ id:"camino", c:"#9A3412", title:"Elige tu camino", sub:"Hoja de Google, panel gratis en Cloudflare o panel con Supabase.", time:"5 min",
+  lead:"Lo que necesita tu negocio se puede montar de tres maneras. Las tres leen fotos y PDF con IA y sacan el Excel para tu programa contable. Cambia dónde viven los datos y cuánto puedes hacerlo crecer. Las tres se hacen desde Claude Desktop.",
+  items:[
+    {t:"html", html:[
+      dic("Camino 1. Hoja de Google (fases 5 a 12)","Lo más rápido: en 45 minutos funciona. Haces la foto o te llega por correo, y la fila cae sola en una hoja de Google. Las fotos se guardan en tu Drive. Gratis. Ideal para empezar y para una sola persona."),
+      dic("Camino 2. Tu panel en Cloudflare (fase 13)","Una web solo tuya, con PIN, que parece un programa: subes la foto, la IA la lee y ves lo gastado, el IVA del mes, los proveedores y el botón de descargar el Excel. Gratis y sin caducidad: la web, la base de datos y la IA son de Cloudflare, sin clave que pegar. Es lo que viste en la llamada."),
+      dic("Camino 3. Panel con Supabase (fase 14)","Lo mismo que el 2, con una base de datos profesional y usuarios con correo y contraseña. Para cuando lo vayan a usar varias personas de tu equipo, o si algún día quieres ofrecerlo a otros negocios. Empieza gratis. El plan gratis se pausa si pasa una semana sin que nadie entre, y se reactiva con un clic."),
+    ].join("")},
+    S("Elige uno y empieza", "Puedes hacer los tres, pero de uno en uno. Si dudas, el camino 1 hoy y el 2 cuando quieras algo con más pinta de programa. El 3, solo si va a haber varios usuarios."),
+    note("Las fases 1 a 3 valen para los tres caminos. La fase 5, la clave de Gemini, sirve también para el camino 3."),
+  ]},
+{ id:"clave", c:"#1E56D9", title:"La clave de la IA", sub:"Caminos 1 y 3. Gemini, la IA de Google que lee las facturas. Plan gratis.", time:"5 min",
   lead:"Necesitas una cuenta de Google (la de Gmail vale) y una clave para que tu hoja pueda usar Gemini.",
   items:[
     S("Entra en Google AI Studio", "Es la página de Google para usar su IA. Entra con la cuenta de Gmail donde quieres tener las facturas."),
     how(["Abre <b>aistudio.google.com/apikey</b>.","Si te pide aceptar las condiciones, léelas y acepta.","Pulsa <b>Create API key</b> (crear clave).","Si te pregunta por un proyecto, deja el que te propone y confirma."]),
     fig(browser("aistudio.google.com/apikey", `<div class="pg"><b>API keys</b>${btn("Create API key",1)}${row("Clave nueva","Creada hoy", btn("Copiar",2,true))}</div>`),
       "1. Create API key. 2. Copia la clave que aparece."),
-    S("Copia la clave y guárdala un momento", "Es un texto largo que empieza por <b>AQ.</b> o por <b>AIza</b>. La vas a pegar en tu hoja en la fase 6."),
+    S("Copia la clave y guárdala un momento", "Es un texto largo que empieza por <b>AQ.</b> o por <b>AIza</b>. La vas a pegar en tu hoja en la fase 8."),
     note("La clave es como la llave de tu casa. No la pegues en ningún chat ni la mandes por WhatsApp: solo va dentro de tu hoja."),
     note("En el plan gratis, Google puede usar lo que lee para mejorar su IA. Para tus propios gastos no suele importar. Si vas a leer documentos de clientes, tenlo en cuenta."),
   ]},
-{ id:"hoja", c:"#0E7C86", title:"La hoja", sub:"Una hoja de Google donde caerá cada factura.", time:"5 min",
+{ id:"hoja", c:"#0E7C86", title:"La hoja", sub:"Camino 1. Una hoja de Google donde caerá cada factura.", time:"5 min",
   lead:"Todo vive en una hoja de cálculo de Google. Es como un Excel, pero en internet y gratis.",
   items:[
-    S("Crea una hoja nueva", "Con la misma cuenta de Google de la fase 3."),
+    S("Crea una hoja nueva", "Con la misma cuenta de Google de la fase 5."),
     how(["Abre <b>sheets.new</b>. Se crea una hoja en blanco.","Arriba a la izquierda pone <b>Hoja de cálculo sin título</b>. Púlsalo y escribe <b>Facturas</b>."]),
     S("Abre Apps Script", "Es el sitio donde se pegan las instrucciones que hacen el trabajo solo."),
     how(["En el menú de arriba, pulsa <b>Extensiones</b>.","Pulsa <b>Apps Script</b>. Se abre una pestaña nueva con un editor."]),
@@ -1117,7 +1198,7 @@ Luego dime que cierre y abra Claude para que lo cargue.`)),
     S("Ponle nombre al proyecto", "Así lo reconocerás cuando Google te pida permiso."),
     how(["Arriba a la izquierda del editor pone <b>Proyecto sin título</b>. Púlsalo.","Escribe <b>Lector de facturas</b> y pulsa <b>Cambiar nombre</b>."]),
   ]},
-{ id:"codigo", c:"#5B3FD6", title:"El código", sub:"Pegar las instrucciones que leen las facturas.", time:"5 min",
+{ id:"codigo", c:"#5B3FD6", title:"El código", sub:"Camino 1. Pegar las instrucciones que leen las facturas.", time:"5 min",
   lead:"No tienes que escribir nada. Copias el código entero y lo pegas.",
   items:[
     S("Borra lo que hay en el editor", "Verás unas líneas que empiezan por <b>function myFunction</b>. Pulsa dentro, selecciona todo con <b>Ctrl + A</b> (en Mac, <b>Cmd + A</b>) y bórralo."),
@@ -1129,7 +1210,7 @@ Luego dime que cierre y abra Claude para que lo cargue.`)),
     S("Vuelve a la hoja y recárgala", "Vuelve a la pestaña de la hoja y pulsa <b>F5</b>. Al cabo de unos segundos aparece un menú nuevo arriba del todo: <b>Facturas</b>."),
     note("Si el menú Facturas no sale, espera 10 segundos y recarga otra vez. A veces tarda un poco."),
   ]},
-{ id:"instalar", c:"#C2410C", title:"Instalar", sub:"Dar permiso a Google y pegar la clave.", time:"5 min",
+{ id:"instalar", c:"#C2410C", title:"Instalar", sub:"Camino 1. Dar permiso a Google y pegar la clave.", time:"5 min",
   lead:"Un solo botón crea las carpetas, prepara la hoja y deja la lectura en marcha cada 5 minutos.",
   items:[
     S("Pulsa Facturas y luego 1. Instalar", "La primera vez, Google te pedirá permiso antes de hacer nada."),
@@ -1141,10 +1222,10 @@ Luego dime que cierre y abra Claude para que lo cargue.`)),
       ${lnk("Configuración avanzada",1)}<span class="ptxt">Continúa solo si conoces al desarrollador.</span>${lnk("Ir a Lector de facturas (no seguro)",2)}${btn("Volver a la página segura")}</div>`),
       "1. Configuración avanzada. 2. Ir a Lector de facturas."),
     S("Vuelve a pulsar Facturas y 1. Instalar", "Después de dar permiso hay que pulsarlo otra vez. Ahora sí te pide la clave."),
-    S("Pega la clave de la fase 3", "Pégala y pulsa <b>Aceptar</b>. Si sale <b>Clave guardada y probada</b>, está bien. Al final sale la ventana <b>Instalado</b> con un botón para abrir la carpeta."),
+    S("Pega la clave de la fase 5", "Pégala y pulsa <b>Aceptar</b>. Si sale <b>Clave guardada y probada</b>, está bien. Al final sale la ventana <b>Instalado</b> con un botón para abrir la carpeta."),
     note("En tu Drive tienes ahora una carpeta <b>Facturas</b> con cuatro dentro: <b>Por leer</b> (donde subes), <b>Leídas</b> (ordenadas por mes), <b>Revisar</b> (lo que no se ha podido leer o está repetido) y <b>Exportaciones</b> (los Excel)."),
   ]},
-{ id:"prueba", c:"#16794A", title:"Primera prueba", sub:"Una foto desde el móvil y su fila en la hoja.", time:"5 min",
+{ id:"prueba", c:"#16794A", title:"Primera prueba", sub:"Camino 1. Una foto desde el móvil y su fila en la hoja.", time:"5 min",
   lead:"Ahora lo pruebas con un ticket o una factura de verdad.",
   items:[
     S("Instala Google Drive en el móvil", "Si no la tienes, está en la App Store y en Google Play. Entra con la misma cuenta de Google."),
@@ -1157,7 +1238,7 @@ Luego dime que cierre y abra Claude para que lo cargue.`)),
     S("Fíjate en la columna Estado", "<b>OK</b> en verde: todo cuadra. <b>Revisar</b> en amarillo: falta algún dato o la suma no da, y la columna Notas dice qué. <b>Duplicada</b> en rojo: ya estaba apuntada."),
     note("Haz la foto con buena luz y con el papel entero dentro. Si la IA no la puede leer, el archivo va a la carpeta Revisar y no se pierde nada."),
   ]},
-{ id:"correo", c:"#B4235E", title:"Facturas por correo", sub:"Las que llegan a tu Gmail entran solas.", time:"10 min",
+{ id:"correo", c:"#B4235E", title:"Facturas por correo", sub:"Camino 1. Las que llegan a tu Gmail entran solas.", time:"10 min",
   lead:"Muchos proveedores mandan la factura en PDF por correo. Con un filtro de Gmail se leen sin que hagas nada.",
   items:[
     S("Pruébalo a mano primero", "Abre un correo con una factura en PDF, pulsa el icono de etiqueta y elige <b>Facturas</b>. En menos de 5 minutos está en la hoja y el correo pasa a la etiqueta <b>Facturas leídas</b>."),
@@ -1169,7 +1250,7 @@ Luego dime que cierre y abra Claude para que lo cargue.`)),
     note("Si no sabes todos los proveedores, en vez de <b>De</b> usa <b>Contiene las palabras</b> y escribe <b>factura</b>. Entrarán más correos, y lo que no sea una factura acabará en Revisar."),
     note("Solo se leen los PDF y las fotos adjuntas. Los logos y las firmas de los correos se ignoran."),
   ]},
-{ id:"excel", c:"#1A7F9C", title:"Excel y contabilidad", sub:"Sacar un mes a Excel o pasarlo a tu programa contable.", time:"10 min",
+{ id:"excel", c:"#1A7F9C", title:"Excel y contabilidad", sub:"Camino 1. Sacar un mes a Excel o pasarlo a tu programa contable.", time:"10 min",
   lead:"La hoja ya es tu libro de gastos. Cuando lo necesites, sacas el mes en Excel.",
   items:[
     S("Exporta un mes", "Pulsa <b>Facturas</b> y <b>Exportar un mes a Excel</b>, escribe el mes así: <b>2026-12</b>, y pulsa Aceptar. Sale un botón para descargarlo. También se guarda en la carpeta Exportaciones."),
@@ -1184,11 +1265,11 @@ Cambia la función exportarExcel para que el Excel salga con estas columnas y en
 No cambies nada más. Devuélveme el código entero.`)),
     note("Antes de pasarle un Excel a Claude, piensa si tiene datos que no quieres compartir. Si te preocupa, pásale solo la plantilla vacía y la primera fila de tu Excel."),
   ]},
-{ id:"ajustar", c:"#374A6B", title:"Ajustarlo a tu negocio", sub:"Pedirle cambios a Claude sin saber programar.", time:"15 min",
+{ id:"ajustar", c:"#374A6B", title:"Ajustarlo a tu negocio", sub:"Camino 1. Pedirle cambios a Claude sin saber programar.", time:"15 min",
   lead:"El código es tuyo. Con Claude lo cambias como quieras: le pasas el código, le pides el cambio y pegas lo que te devuelve.",
   items:[
     S("Cómo pedir un cambio", "Siempre igual, sea el cambio que sea."),
-    how(["En el editor de Apps Script, selecciona todo con <b>Ctrl + A</b> y copia.","Abre Claude Desktop, pega el código y escribe debajo lo que quieres cambiar. Con las skills de la fase 2, Claude planea antes de tocar, cambia lo justo y lo comprueba.","Pide siempre el código entero, no solo un trozo.","Pégalo en el editor en lugar del viejo, guarda y recarga la hoja."]),
+    how(["En el editor de Apps Script, selecciona todo con <b>Ctrl + A</b> y copia.","Abre Claude Desktop, pega el código y escribe debajo lo que quieres cambiar. Con las skills de la fase 3, Claude planea antes de tocar, cambia lo justo y lo comprueba.","Pide siempre el código entero, no solo un trozo.","Pégalo en el editor en lugar del viejo, guarda y recarga la hoja."]),
     S("Tus categorías de gasto", "La IA elige una categoría para cada documento. Pon las tuyas.", prompt(`Este es el código de mi lector de facturas de Google Apps Script.
 Cambia la lista CATEGORIAS por estas: [escribe aquí tus categorías].
 No cambies nada más. Devuélveme el código entero.`)),
@@ -1201,6 +1282,139 @@ Añade una función que cada día a las 9 me mande un correo a mí mismo con las
 Crea su activador dentro de la función instalar. Devuélveme el código entero.`)),
     note("Antes de pegar un cambio, guarda el código viejo en un documento de texto. Si algo deja de ir, vuelves a pegar el viejo y listo."),
   ]},
+{ id:"panel", c:"#C2410C", title:"Tu panel gratis", sub:"Camino 2. Una web con PIN en Cloudflare: subes la foto y la IA la apunta.", time:"60 min",
+  lead:"Una web solo tuya donde subes fotos o PDF de facturas, tickets y albaranes, y la IA los apunta en una tabla con totales, IVA del mes y proveedores. Todo en el plan gratis de Cloudflare. Claude lo construye entero; tú le pegas el encargo y le dices que adelante.",
+  items:[
+    group("Antes de empezar"),
+    S("Crea tu cuenta de Cloudflare", "Gratis y sin tarjeta."),
+    how(["Entra en <b>dash.cloudflare.com/sign-up</b>.","Regístrate con tu correo y confírmalo desde el mensaje que te llega.","No hace falta comprar un dominio: tu panel tendrá una dirección gratis acabada en <b>workers.dev</b>."]),
+    S("Conecta Claude con tu Cloudflare", "Claude abre el navegador y tú solo pulsas Allow.", prompt(`Conecta wrangler con mi cuenta de Cloudflare con npx wrangler login.
+Se abrirá el navegador: espera a que yo pulse Allow y luego comprueba con
+npx wrangler whoami que ha funcionado.`)),
+    group("Constrúyelo"),
+    S("Pon el modo Plan y pega el encargo", "Claude te enseñará un plan. Léelo, dile <b>adelante</b> y deja que trabaje. Tarda entre 20 y 40 minutos. Antes, cambia la última línea por tus categorías de gasto.", prompt(`Quiero un panel web para leer mis facturas, tickets y albaranes con IA.
+Usa las skills de Cloudflare, de diseño y de programación que tengo
+instaladas. Todo en el plan gratis de Cloudflare, sin nada de pago.
+
+Qué tiene que hacer:
+1. Entrar con un PIN de 5 cifras. El PIN se guarda como hash con una
+   pimienta secreta, que va en un secreto de Cloudflare y nunca en el
+   código. Sesión con cookie HttpOnly, Secure y SameSite=Strict.
+   Máximo 10 intentos por hora.
+2. Botón "Subir factura": varias fotos o PDF a la vez, también con la
+   cámara del móvil. Las fotos se achican en el navegador antes de subir.
+3. La IA de Cloudflare (Workers AI, un modelo que lea imágenes) saca:
+   tipo (Factura, Ticket o Albarán), proveedor, NIF, número, fecha, base,
+   % de IVA, cuota de IVA, IRPF, total y una categoría de gasto.
+   Los PDF se pasan antes a texto con env.AI.toMarkdown.
+4. Cada documento queda en estado OK, Revisar (si falta un dato o base
+   más IVA menos IRPF no cuadra con el total), Duplicada o No es una factura.
+5. Los datos y el archivo original se guardan en un Durable Object con SQLite.
+6. Pantallas: Inicio (gastado este mes, IVA del mes, por revisar, gasto por
+   mes y por categoría), Documentos (tabla con filtros y buscador; al pulsar
+   una fila se ve la foto o el PDF al lado y los datos se pueden corregir),
+   Proveedores, Exportar y Ajustes.
+7. Exportar: descarga un .xlsx de verdad del mes elegido, con los importes
+   como números, y el resumen de IVA por tipo.
+8. Ajustes: tema claro u oscuro, tamaño de letra y cambiar el PIN.
+9. Seguridad: cabeceras (CSP, HSTS, X-Frame-Options, nosniff), noindex para
+   que no salga en Google, límite de subidas por hora y tope diario de
+   lecturas de IA para no pasar del plan gratis.
+
+Diseño: limpio y profesional, fondo blanco, un solo color de acento, letra
+grande y fácil de leer, y que funcione perfecto en el móvil.
+
+Pruébalo en local con 3 documentos de prueba que inventes tú, enséñame el
+resultado y espera mi sí antes de publicarlo.
+
+Mis categorías de gasto: [escribe las tuyas, por ejemplo Material, Gasoil,
+Herramientas, Seguros, Teléfono, Gestoría].`)),
+    S("Pruébalo en tu ordenador", "Claude te dará un enlace que empieza por <b>localhost</b>. Ábrelo, entra con el PIN y sube la foto de una factura de verdad. Si algo no te gusta, díselo con tus palabras: \"el total sale mal en los tickets\", \"quiero la letra más grande\"."),
+    S("Publícalo", "Cuando te guste, pega esto.", prompt(`Publica el panel en Cloudflare con wrangler deploy. Pregúntame qué PIN
+quiero. Genera la pimienta al azar y súbela como secreto de Cloudflare sin
+enseñármela. Al acabar, abre la dirección publicada, comprueba que entra
+con mi PIN y dime la dirección.`)),
+    S("Llévalo en el móvil", "Abre la dirección en el móvil, entra con tu PIN y añádela a la pantalla de inicio. En el iPhone: <b>Compartir</b> y <b>Añadir a pantalla de inicio</b>. En Android: los tres puntos y <b>Añadir a pantalla de inicio</b>. Queda como una app."),
+    group("Ajustarlo a tu negocio"),
+    S("El Excel con el formato de tu programa", "Para importarlo cada mes sin tocar nada.", prompt(`En el panel de facturas, haz que el Excel de Exportar salga con estas
+columnas y en este orden: [pega aquí la cabecera de la plantilla de
+importación de tu programa contable]. No cambies nada más. Pruébalo y
+publícalo.`)),
+    S("Una columna para la obra o el cliente", "Muy útil si compras material para trabajos distintos.", prompt(`En el panel de facturas, añade el campo Obra. La IA lo rellena si el
+documento dice la obra, el cliente o la dirección de entrega; si no, vacío.
+Que se pueda filtrar por obra y que salga en el Excel. Pruébalo y publícalo.`)),
+    note("Si te sale un error, cópialo entero y pégaselo a Claude tal cual. Con Superpowers buscará la causa antes de tocar nada."),
+  ]},
+{ id:"supabase", c:"#15803D", title:"Panel con Supabase", sub:"Camino 3. Base de datos profesional y usuarios con correo y contraseña.", time:"90 min",
+  lead:"La versión para cuando lo usen varias personas: cada una entra con su correo y contraseña, los datos van en una base de datos profesional y los archivos en un almacén aparte. Supabase guarda los datos, Gemini lee las facturas y la web se publica gratis en Cloudflare.",
+  items:[
+    group("Antes de empezar"),
+    S("Crea tu cuenta y tu proyecto de Supabase", "Gratis y sin tarjeta."),
+    how(["Entra en <b>supabase.com</b> y pulsa <b>Start your project</b> (empieza tu proyecto). Entra con tu correo o con GitHub.","Pulsa <b>New project</b> (proyecto nuevo) y ponle de nombre <b>facturas</b>.","En la región, elige una de Europa, por ejemplo <b>Frankfurt</b>.","Pulsa <b>Generate a password</b> (generar contraseña), guárdala en un sitio seguro y pulsa <b>Create new project</b>."]),
+    S("Ten a mano tu clave de Gemini", "Este camino usa la IA de Google para leer, la misma de la fase 5. Si aún no la tienes, haz esa fase primero: son 5 minutos."),
+    S("Conecta Claude con Supabase", "Con esto Claude crea las tablas y la seguridad por ti.", prompt(`Añade el servidor MCP oficial de Supabase (https://mcp.supabase.com/mcp)
+a mi configuración de usuario de Claude Code. Cuando haya que entrar en
+Supabase, espera a que yo lo acepte en el navegador. Luego dime que cierre
+y abra Claude, y comprueba que ves mi proyecto facturas.`)),
+    note("Si Claude te dice que escribas <b>/mcp</b>, hazlo, elige <b>supabase</b> y pulsa <b>Authenticate</b> (iniciar sesión). Se abre el navegador y aceptas."),
+    S("Conecta también Cloudflare", "La web se publica en Cloudflare, gratis. Si no hiciste el camino 2, crea la cuenta y conecta Claude como en sus dos primeros pasos (fase 13)."),
+    group("Constrúyelo"),
+    S("Pon el modo Plan y pega el encargo", "Claude te enseñará un plan. Léelo, dile <b>adelante</b> y deja que trabaje. Tarda entre 30 y 60 minutos. Antes, cambia la última línea por tus categorías.", prompt(`Quiero un panel web para leer mis facturas, tickets y albaranes con IA,
+con Supabase. Usa las skills de Supabase, de Cloudflare, de diseño y de
+programación que tengo instaladas, y el MCP de Supabase para crear las
+tablas en mi proyecto facturas. Todo en planes gratis.
+
+Base de datos:
+- Tabla documentos: tipo, proveedor, nif, numero, fecha, base, iva_pct, iva,
+  irpf, total, categoria, estado, notas, archivo, usuario y fecha de alta.
+- RLS activado en todas las tablas: cada usuario solo ve y cambia lo suyo,
+  con políticas separadas para leer, crear, cambiar y borrar.
+- Un bucket privado "facturas" en Storage para los archivos, con RLS igual.
+
+Acceso: Supabase Auth con correo y contraseña. Registro cerrado: los
+usuarios los invito yo desde el panel de Supabase.
+
+Lectura con IA: una Edge Function "leer" que recibe el archivo, se lo manda
+a Gemini (el modelo Flash más nuevo con plan gratis; consúltalo con
+Context7) y guarda los datos. La clave de Gemini va como secreto de la
+función, nunca en el navegador ni en el código. Créame un archivo .env con
+la línea GEMINI_API_KEY= para que yo la pegue ahí, y súbela desde ese archivo.
+
+Cada documento queda en estado OK, Revisar (si falta un dato o base más
+IVA menos IRPF no cuadra con el total), Duplicada o No es una factura.
+
+La web: Inicio (gastado y IVA del mes, por revisar, gasto por mes y por
+categoría), Documentos (tabla con filtros; al pulsar una fila se ve el
+archivo al lado y se corrige), Proveedores, Exportar (.xlsx de verdad del
+mes, con los importes como números) y Ajustes (tema, tamaño de letra y
+cerrar sesión). Subir varias fotos o PDF a la vez, también con la cámara
+del móvil. Se publica en Cloudflare.
+
+Seguridad: la clave secreta de Supabase (secret o service_role) nunca toca
+el navegador; ahí solo va la publicable (publishable o anon). Cabeceras de
+seguridad, noindex y límite de subidas.
+
+Diseño: limpio y profesional, fondo blanco, un color de acento, letra
+grande y que funcione perfecto en el móvil.
+
+Pruébalo en local con un usuario de prueba y 3 documentos inventados,
+enséñame el resultado y espera mi sí antes de publicarlo.
+
+Mis categorías de gasto: [escribe las tuyas].`)),
+    S("Publícalo y crea tu usuario", "Cuando te guste, pega esto.", prompt(`Publica la Edge Function en Supabase y la web en Cloudflare. Después
+invítame como usuario con el correo [tu correo], para que yo ponga mi
+contraseña desde el correo que me llegue. Al acabar, dime la dirección.`)),
+    S("Da de alta a tu equipo", "En <b>supabase.com</b>, entra en el proyecto, pulsa <b>Authentication</b>, luego <b>Users</b> y <b>Invite user</b> (invitar). A cada persona le llega un correo para poner su contraseña."),
+    group("Ajustarlo a tu negocio"),
+    S("El Excel con el formato de tu programa", "Igual que en el camino 2.", prompt(`En el panel de facturas, haz que el Excel de Exportar salga con estas
+columnas y en este orden: [pega aquí la cabecera de la plantilla de
+importación de tu programa contable]. No cambies nada más. Pruébalo y
+publícalo.`)),
+    S("Quién ha subido cada factura", "Para saber de quién es cada gasto.", prompt(`En el panel de facturas, enseña en la tabla y en el Excel quién subió
+cada documento, y añade un filtro por persona. Yo, como administrador,
+veo los de todos; cada empleado solo ve los suyos. Hazlo con RLS.`)),
+    note("Si un día el panel no carga, es que el plan gratis de Supabase se ha pausado por falta de uso. Entra en supabase.com, abre el proyecto y pulsa <b>Restore project</b> (restaurar). Tus datos siguen ahí."),
+  ]},
 ];
 
 const PROBLEMAS = { id:"problemas", c:"#B42318", tag:"Si algo falla", title:"Si algo no va", sub:"Los fallos típicos y qué hacer con cada uno.", time:"",
@@ -1212,6 +1426,10 @@ const PROBLEMAS = { id:"problemas", c:"#B42318", tag:"Si algo falla", title:"Si 
     dic("Muchos documentos en Revisar","Mira la columna Notas. Casi siempre es una foto movida o con poca luz. Repite la foto y súbela otra vez a Por leer."),
     dic("Un dato está mal","Corrígelo a mano en la hoja. El archivo original está enlazado en la columna Archivo para que lo compruebes."),
     dic("Google me manda correos con errores","Pasa si la clave deja de valer. Crea otra en AI Studio y ponla con Facturas y Cambiar la clave de la IA."),
+    dic("Claude dice que no tiene permiso en Cloudflare","Pídele: vuelve a conectar wrangler con npx wrangler login. Se abre el navegador y pulsas Allow."),
+    dic("El panel de Supabase no carga","El plan gratis se pausa tras una semana sin uso. En supabase.com, abre el proyecto y pulsa Restore project."),
+    dic("Sale un error en rojo al publicar","Cópialo entero y pégaselo a Claude tal cual. No hace falta que lo entiendas."),
+    dic("Claude se lía o repite cosas","La conversación es muy larga. Abre una sesión nueva con New session y dile en una frase dónde lo dejaste."),
     dic("Quiero pararlo","Facturas y Parar la lectura automática. Para volver a encenderlo, Facturas y 1. Instalar."),
   ].join("")}]};
 
@@ -1232,6 +1450,17 @@ const DIC = { id:"dic", c:"#5C940D", tag:"Para consultar", title:"Diccionario de
     dic("Cuota de IVA","Los euros de IVA que pagas. Base más IVA da el total."),
     dic("IRPF o retención","Lo que se descuenta en algunas facturas de autónomos y profesionales."),
     dic("NIF o CIF","El número que identifica a una persona o empresa ante Hacienda."),
+    dic("Claude Desktop","La aplicación de Claude para el ordenador. En su pestaña Code trabaja dentro de tu ordenador."),
+    dic("Skill","Un manual de experto que Claude lee para hacer algo bien."),
+    dic("CLAUDE.md","El archivo con tus normas, que Claude lee al empezar cada conversación."),
+    dic("Modo Plan","Claude investiga y te enseña lo que va a hacer antes de tocar nada."),
+    dic("MCP","Un enchufe que conecta Claude con otro programa, como Supabase o un navegador."),
+    dic("Git","Guarda cada versión de tu código para poder volver atrás."),
+    dic("Cloudflare","Una empresa que te deja publicar webs, guardar datos y usar IA gratis."),
+    dic("Supabase","Una base de datos profesional en internet, con usuarios y almacén de archivos."),
+    dic("RLS","La regla de la base de datos que hace que cada usuario solo vea lo suyo."),
+    dic("Archivo .env","Donde se guardan las claves, fuera del código, para que no se vean."),
+    dic("localhost","La dirección de una web que solo funciona en tu ordenador, para probarla antes de publicarla."),
     dic("Exportar","Sacar los datos a un archivo, aquí un Excel, para usarlos en otro sitio."),
   ].join("")}]};
 
@@ -1413,7 +1642,7 @@ refresh();
     <div class="rainbow"></div>
     <div class="txt">
       <h2>Tu lector de facturas ya funciona.</h2>
-      <p>A partir de aquí solo tienes que subir fotos. Para cambiar algo, vuelve a la fase 10.</p>
+      <p>A partir de aquí solo tienes que subir fotos. Para cambiar algo, vuelve a la fase 12, o pasa a los caminos 2 y 3 (fases 13 y 14).</p>
     </div>
   </section>
 
