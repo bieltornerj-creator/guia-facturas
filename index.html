@@ -1105,10 +1105,12 @@ carpeta .claude de mi usuario) con estas normas. Si ya existe, añádelas al fin
 - Lo que vea un cliente (pantallas y textos) va en español de España, claro y corto.`)),
     S("Las normas del proyecto", "Cuando ya haya código en la carpeta, escribe esto y Claude se apunta cómo está hecho tu proyecto, para no tener que explicárselo otra vez.", code("/init","Dentro de Claude")),
     group("Cómo trabaja"),
-    S("Elige el modelo más listo", "Debajo del cuadro de texto está el nombre del modelo. Para programar, elige el más potente (<b>Opus</b>). Para preguntas rápidas vale cualquiera."),
+    S("Elige bien el modelo", "Debajo del cuadro de texto está el nombre del modelo. Para construir algo grande o un fallo que no sale, el más potente (<b>Opus</b>). Para el día a día, <b>Sonnet</b>: va igual de bien y gasta bastante menos límite de tu plan."),
     S("Usa el modo plan para lo grande", "Al lado de Local está el botón del modo. Elige <b>Plan</b>: Claude investiga y te enseña un plan sin tocar nada. Si te convence, le dices <b>adelante</b>. Para cambios pequeños, déjalo en el modo normal y pulsa <b>Allow</b> (permitir) cuando pida permiso."),
     fig(app({mode:1, modeTxt:"Plan"}), "1. El modo. En Plan, Claude te enseña lo que va a hacer antes de tocar nada."),
     S("Una conversación por tarea", "Cuando acabes algo, abre una sesión nueva con <b>New session</b>. Las conversaciones muy largas hacen que Claude se líe y gastan antes tu límite del plan."),
+    S("Gasta menos límite", "Cada mensaje le vuelve a mandar a Claude toda la conversación, así que lo que más gasta es una conversación larga."),
+    how(["Una sesión por tarea. Si cambias de tema, <b>New session</b>.","Si una conversación se alarga pero quieres seguir, escribe <b>/compact</b>: Claude la resume y sigue con menos peso.","Pide cosas concretas: <b>en la pantalla Exportar, añade la columna Obra</b> gasta mucho menos que <b>mira todo y mejóralo</b>.","Si sale un error, pega solo el error, no todo lo que hay en pantalla.","Abre solo la carpeta del proyecto, no Documentos entero, y que tu CLAUDE.md sea corto: se lee en cada mensaje.","Para ver cuánto llevas: en claude.ai, <b>Settings</b> y <b>Usage</b>. El límite se recupera solo en unas horas."]),
     group("Extras de profesional"),
     S("Copia de seguridad con Git", "Git guarda cada versión de tu código. Si algo se rompe, Claude vuelve a la última que funcionaba.", prompt(`Inicia Git en esta carpeta. Crea un .gitignore que deje fuera .env,
 .dev.vars, node_modules y .wrangler, y guarda la primera copia.
